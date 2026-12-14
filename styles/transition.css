@@ -1,0 +1,32 @@
+/* Slide animation when arriving on a page. Browsers without support just open it. */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: 1.2s cubic-bezier(0.76, 0, 0.24, 1) both;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  animation-name: slide-out;
+}
+
+::view-transition-new(root) {
+  animation-name: slide-in;
+}
+
+@keyframes slide-out {
+  to { transform: translateY(-100%); }
+}
+
+@keyframes slide-in {
+  from { transform: translateY(100%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+}

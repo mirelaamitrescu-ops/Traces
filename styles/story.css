@@ -1,0 +1,349 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  padding-top: 54px;
+  background: #34423C;
+  color: #E6E7E7;
+  font-family: 'EB Garamond', serif;
+}
+
+/* Carousel: two identical sets side by side, moved by exactly one set */
+.carousel {
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.carousel_track {
+  display: flex;
+  width: max-content;
+  animation: carousel 40s linear infinite;
+}
+
+@media (hover: hover) {
+  .carousel:hover .carousel_track {
+    animation-play-state: paused;
+  }
+}
+
+.carousel img {
+  width: max(25vw, 280px);
+  aspect-ratio: 3 / 2;
+  padding-right: 10px;
+  object-fit: cover;
+}
+
+@keyframes carousel {
+  to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carousel {
+    overflow-x: auto;
+  }
+
+  .carousel_track {
+    animation: none;
+  }
+}
+
+.story {
+  display: flex;
+  align-items: flex-start;
+  padding: 56px 64px 40px 68px;
+}
+
+.story_text {
+  width: 580px;
+}
+
+h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 48px;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.tabs {
+  display: flex;
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.tab {
+  padding: 8px 22px;
+  border: 2px solid transparent;
+  background: #4B5652;
+  color: #C5D1A5;
+  font-family: 'Inter', sans-serif;
+  font-size: 18px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.tab:hover,
+.tab.active {
+  border-color: #869278;
+}
+
+.panel {
+  display: none;
+  margin-top: 24px;
+  font-size: 24px;
+  line-height: 31px;
+}
+
+.panel.active {
+  display: block;
+  animation: fade-in 0.3s;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+}
+
+.source {
+  margin-top: 16px;
+  color: #9A9D99;
+  font-size: 14px;
+  line-height: normal;
+}
+
+.source a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.clue_button {
+  flex-shrink: 0;
+  width: 82px;
+  margin-left: 46px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+@media (hover: hover) {
+  .clue_button:hover {
+    transform: scale(1.08);
+  }
+}
+
+.clue_button img {
+  display: block;
+  width: 100%;
+}
+
+/* Overlay, opened by the clue button */
+.clue {
+  width: min(420px, calc(100vw - 48px));
+  height: min(600px, calc(100dvh - 48px));
+  margin: auto;
+  padding: 64px 40px 40px;
+  border: 2px solid #869278;
+  background: #46544A;
+  color: #E6E7E7;
+  font-size: 22px;
+  line-height: 1.35;
+  overflow-y: auto;
+}
+
+.clue::backdrop {
+  background: rgba(0, 0, 0, 0.7);
+}
+
+.clue p + p {
+  margin-top: 20px;
+}
+
+.clue_close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 40px;
+  height: 40px;
+  border: none;
+  background: none;
+  color: #C5D1A5;
+  font-size: 36px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.picture_placeholder {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 422px;
+  height: 382px;
+  margin-top: 46px;
+  margin-left: auto;
+  border: 3px dashed #869278;
+  border-radius: 24px;
+  background: #46544A;
+  color: #869278;
+  font-size: 14px;
+}
+
+/* Dinosaur prints walking across the bottom right corner */
+.footprints {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+.footprints img {
+  position: absolute;
+  width: 163px;
+  translate: 50% 50%;
+}
+
+.left_foot {
+  rotate: 57deg;
+}
+
+.right_foot {
+  rotate: 69deg;
+}
+
+footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  padding: 0 64px 36px 44px;
+}
+
+.logo img {
+  display: block;
+  width: 224px;
+  filter: brightness(0) invert(1);
+}
+
+.next_trace {
+  color: #C5D1A5;
+  font-size: 24px;
+  text-decoration: none;
+}
+
+.next_trace:hover {
+  text-decoration: underline;
+}
+
+@media (min-width: 1261px) {
+  h1 {
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 1260px) {
+  .footprints {
+    z-index: -1; /* behind the text */
+  }
+
+  .story {
+    flex-wrap: wrap;
+    gap: 32px;
+  }
+
+  .story_text {
+    width: min(580px, 100%);
+  }
+
+  .tabs {
+    flex-wrap: wrap;
+  }
+
+  .clue_button,
+  .picture_placeholder {
+    margin: 0;
+  }
+
+  .picture_placeholder {
+    width: min(422px, 100%);
+  }
+}
+
+@media (max-width: 600px) {
+  body {
+    padding-top: 0;
+  }
+
+  .carousel img {
+    width: 76vw;
+  }
+
+  .story {
+    gap: 28px;
+    padding: 28px 24px 40px;
+  }
+
+  h1 {
+    font-size: 38px;
+    line-height: 1.1;
+  }
+
+  /* The three tabs share one line */
+  .tabs {
+    flex-wrap: nowrap;
+    gap: 6px;
+  }
+
+  .tab {
+    flex: 1 1 auto;
+    padding: 12px 2px;
+    font-size: min(3.5vw, 16px);
+  }
+
+  .panel {
+    margin-top: 20px;
+    font-size: 20px;
+    line-height: 1.35;
+  }
+
+  .clue_button {
+    margin: 0 auto;
+  }
+
+  .picture_placeholder {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 422 / 382;
+  }
+
+  .clue {
+    padding: 60px 28px 32px;
+    font-size: 20px;
+  }
+
+  .footprints {
+    zoom: 0.55;
+  }
+
+  footer {
+    padding: 0 24px 24px;
+  }
+
+  .logo img {
+    width: 149px;
+  }
+
+  .next_trace {
+    padding: 12px 0; /* easier to tap */
+    font-size: 19px;
+  }
+}
+
+button {
+  touch-action: manipulation; /* no zoom on double tap */
+}

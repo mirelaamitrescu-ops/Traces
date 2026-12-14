@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Traces</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=EB+Garamond:wght@400;700&family=Fraunces:wght@400&display=swap">
+	<link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+  <button class="logo" type="button" aria-label="Traces, back to first page">
+    <img src="media/logo.svg" alt="">
+  </button>
+
+  <button class="lang_toggle" type="button" aria-label="Switch language">
+    <span data-lang="en">EN</span>
+    <span data-lang="da">DK</span>
+  </button>
+
+  <section class="page page_intro current">
+    <div class="container">
+      <p class="title" data-i18n="title">Small things hide <br> big stories</p>
+      <div class="subtitle">
+        <button class="sound_toggle" type="button">
+          <span data-i18n="sound_on">Audio is on</span>
+          <img class="audio_icon" src="media/akar-icons--sound-on.svg" alt="">
+        </button>
+      </div>
+      <button class="discover_button" type="button" data-i18n="discover">Discover</button>
+    </div>
+  </section>
+
+  <section class="page page_cards" inert>
+    <h2 class="select_title" data-i18n="select">Select a card</h2>
+
+    <div class="card_container">
+      <button class="trace_card dino" type="button" data-trace="dino" data-background="media/dino_background.mp3">
+        <img src="media/dino.png" srcset="media/small/dino.png 640w, media/dino.png 1024w" sizes="300px" alt="Dino">
+      </button>
+      <button class="trace_card meteorite" type="button" data-trace="meteorite" data-background="media/meteorite_background.mp3">
+        <img src="media/meteorite.png" srcset="media/small/meteorite.png 640w, media/meteorite.png 1024w" sizes="250px" alt="Meteorite">
+      </button>
+      <button class="trace_card rock" type="button" data-trace="rock" data-background="media/stone_background.mp3">
+        <img src="media/rock.png" srcset="media/small/rock.png 512w, media/rock.png 1024w" sizes="230px" alt="Rock">
+      </button>
+    </div>
+  </section>
+
+  <!-- shows pages/dino.html, meteorite.html or rock.html, so the sound can keep playing -->
+  <section class="search_page" inert>
+    <iframe title="Find the trace" allow="autoplay"></iframe>
+  </section>
+
+  <script src="scripts/main.js"></script>
+</body>
+</html>
