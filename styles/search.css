@@ -1,13 +1,5 @@
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-/* On html, so the icon stays while the body is locked. 25 23 = middle of the lens */
 html {
-  cursor: url('../media/search_cursor.png') 25 23, crosshair;
-  cursor: image-set(url('../media/search_cursor.png') 1x, url('../media/search_cursor@2x.png') 2x) 25 23, crosshair;
+  cursor: image-set(url('../media/icons/magnifying-glass.png') 2x) 25 23, crosshair;
 }
 
 html.found {
@@ -26,7 +18,6 @@ body {
   overflow: hidden;
 }
 
-/* Upright screens only show a part of the photo, so it can be swiped sideways */
 @media (max-aspect-ratio: 1/1) {
   .view {
     overflow: auto hidden;
@@ -41,7 +32,6 @@ body {
   }
 }
 
-/* Same 3:2 shape as the images, always big enough to cover the screen */
 .scene {
   position: relative;
   top: 50%;
@@ -60,12 +50,12 @@ body {
   pointer-events: none;
 }
 
-.visible_image {
+.visible-image {
   opacity: 0;
   transition: opacity 1s ease;
 }
 
-.found .visible_image {
+.found .visible-image {
   opacity: 1;
 }
 
@@ -73,43 +63,73 @@ body {
   position: absolute;
 }
 
-.hint {
+[data-trace="dino"] .target {
+  left: 28%;
+  top: 44%;
+  width: 28%;
+  height: 26%;
+}
+
+[data-trace="meteorite"] .target {
+  left: 39%;
+  top: 36%;
+  width: 23%;
+  height: 33%;
+}
+
+[data-trace="rock"] .target {
+  left: 31%;
+  top: 47%;
+  width: 12%;
+  height: 34%;
+}
+
+.label {
   position: fixed;
-  top: 24px;
+  top: 58px;
   left: 50%;
   width: max-content;
-  max-width: calc(100vw - 48px);
-  padding: 12px 20px;
+  max-width: calc(100vw - 32px);
+  padding: 14px 52px;
   border-radius: 7px;
-  background: rgba(0, 0, 0, 0.65);
+  background: color-mix(in srgb, var(--color-bg) 60%, transparent);
   color: white;
-  font: 20px/1.3 'EB Garamond', serif;
   text-align: center;
   transform: translateX(-50%);
-  transition: opacity 0.4s;
+  transition: opacity 0.6s;
   pointer-events: none;
 }
 
-.hint.gone {
+.label-title {
+  font-family: var(--font-display);
+  font-size: 40px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.hint {
+  margin-top: 4px;
+  font: 18px/1.3 var(--font-body);
+  opacity: 0.85;
+}
+
+.found .label {
   opacity: 0;
 }
 
-.lens {
-  position: fixed;
-  width: 71px;
-  height: 96px;
-  margin: -23px 0 0 -25px; /* the middle of the glass is on the finger */
-  opacity: 0;
-  pointer-events: none;
-}
+@media (max-width: 600px), (max-height: 500px) {
+  .label {
+    top: 16px;
+    padding: 10px 24px;
+  }
 
-.lens.tapped {
-  animation: lens 1.5s;
-}
+  .label-title {
+    font-size: 28px;
+  }
 
-@keyframes lens {
-  0%, 70% { opacity: 1; }
-  100% { opacity: 0; }
+  .hint {
+    font-size: 16px;
+  }
 }
 
 .logo {
@@ -122,4 +142,9 @@ body {
 
 .logo img {
   display: block;
+}
+
+.logo,
+.label {
+  zoom: var(--scale);
 }

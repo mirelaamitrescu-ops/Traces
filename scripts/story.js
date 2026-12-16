@@ -1,12 +1,33 @@
-// Carousel: add a second copy of the images so it loops without a gap
-const track = document.querySelector('.carousel_track');
+const track = document.querySelector('.carousel-track');
 [...track.children].forEach((image) => {
   const copy = image.cloneNode();
-  copy.alt = ''; // screen readers only need the first one
+  copy.alt = '';
   track.append(copy);
 });
 
-// Tabs: show the text that belongs to the clicked button
+let progress = 0;
+let lastTime;
+
+function moveCarousel(time) {
+  if (lastTime !== undefined) {
+    progress = (progress + (time - lastTime) / 40000) % 1;
+  }
+  lastTime = time;
+  const setWidth = track.scrollWidth / 2;
+  track.style.transform = `translateX(${-progress * setWidth}px)`;
+  requestAnimationFrame(moveCarousel);
+}
+
+requestAnimationFrame(moveCarousel);
+
+window.addEventListener('pageshow', (event) => {
+  if (event.persisted) progress = 0;
+});
+
+document.addEventListener('visibilitychange', () => {
+  lastTime = undefined;
+});
+
 const tabs = document.querySelectorAll('.tab');
 
 tabs.forEach((tab) => {
@@ -14,17 +35,15 @@ tabs.forEach((tab) => {
     tabs.forEach((other) => {
       const active = other === tab;
       other.classList.toggle('active', active);
-      other.setAttribute('aria-pressed', active);
       document.getElementById(other.dataset.panel).classList.toggle('active', active);
     });
   });
 });
 
-// Location clue: open the overlay, close it with the X, Escape or a click outside the box
 const clue = document.querySelector('.clue');
 
-document.querySelector('.clue_button').addEventListener('click', () => clue.showModal());
-document.querySelector('.clue_close').addEventListener('click', () => clue.close());
+document.querySelector('.clue-button').addEventListener('click', () => clue.showModal());
+document.querySelector('.clue-close').addEventListener('click', () => clue.close());
 
 clue.addEventListener('click', (event) => {
   const box = clue.getBoundingClientRect();
@@ -33,29 +52,25 @@ clue.addEventListener('click', (event) => {
   if (!inside) clue.close();
 });
 
-// Dinosaur walk: the prints appear one step at a time, then disappear
-// one by one in the same order, and it starts again
 const prints = document.querySelectorAll('.footprints img');
-const STEP = 600; // milliseconds between two steps
-const START = 800; // empty before the first step
-const STAY = 1000; // whole trail visible
-const LEAVE = 400; // milliseconds between two prints disappearing
-const FADE = 400; // how long one print takes to fade
+const STEP = 600;
+const START = 800;
+const STAY = 1000;
+const LEAVE = 400;
+const FADE = 400;
 
-if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const leaveStart = START + prints.length * STEP + STAY;
-  const total = leaveStart + prints.length * LEAVE + FADE;
+const leaveStart = START + prints.length * STEP + STAY;
+const total = leaveStart + prints.length * LEAVE + FADE;
 
-  prints.forEach((print, index) => {
-    const step = START + index * STEP;
-    const leave = leaveStart + index * LEAVE;
-    print.animate([
-      { opacity: 0, scale: 1.15, offset: 0 },
-      { opacity: 0, scale: 1.15, offset: step / total, easing: 'ease-out' },
-      { opacity: 1, scale: 1, offset: (step + 250) / total }, // the foot comes down
-      { opacity: 1, scale: 1, offset: leave / total },
-      { opacity: 0, scale: 1, offset: (leave + FADE) / total },
-      { opacity: 0, scale: 1, offset: 1 },
-    ], { duration: total, iterations: Infinity });
-  });
-}
+prints.forEach((print, index) => {
+  const step = START + index * STEP;
+  const leave = leaveStart + index * LEAVE;
+  print.animate([
+    { opacity: 0, scale: 1.15, offset: 0 },
+    { opacity: 0, scale: 1.15, offset: step / total, easing: 'ease-out' },
+    { opacity: 1, scale: 1, offset: (step + 250) / total },
+    { opacity: 1, scale: 1, offset: leave / total },
+    { opacity: 0, scale: 1, offset: (leave + FADE) / total },
+    { opacity: 0, scale: 1, offset: 1 },
+  ], { duration: total, iterations: Infinity });
+});

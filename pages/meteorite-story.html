@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Traces: find three small, hidden traces of history in Aarhus and discover the big stories behind them.">
+  <title>Traces - Aarhus Meteorite</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=EB+Garamond&family=Fraunces&family=Inter&display=swap">
+  <link rel="stylesheet" href="../styles/base.css">
+  <link rel="stylesheet" href="../styles/transition.css">
+  <link rel="stylesheet" href="../styles/about.css">
+  <link rel="stylesheet" href="../styles/story.css">
+  <script src="../scripts/about.js" defer></script>
+  <script src="../scripts/story.js" defer></script>
+</head>
+<body>
+  <header class="top-bar">
+    <a class="logo" href="../index.html"><img src="../media/icons/logo.svg" alt="Traces, back to first page"></a>
+  </header>
+
+  <div class="carousel">
+    <div class="carousel-track">
+      <img src="../media/carousel/meteorite/1.jpg" alt="The memorial stone beside a tree, with the bay behind it">
+      <img src="../media/carousel/meteorite/2.jpg" alt="Forest path covered with autumn leaves">
+      <img src="../media/carousel/meteorite/3.jpg" alt="The memorial stone between two trees">
+      <img src="../media/carousel/meteorite/4.jpg" alt="Close-up of the Danish inscription about the Aarhus meteorite">
+    </div>
+  </div>
+
+  <main class="story">
+    <div class="story-text">
+      <h1>Aarhus Meteorite</h1>
+
+      <div class="tabs">
+        <button class="tab active" type="button" data-panel="origin">The Origin</button>
+        <button class="tab" type="button" data-panel="science">The Science</button>
+        <button class="tab" type="button" data-panel="present">Present Time</button>
+      </div>
+
+      <div class="panels">
+        <div class="panel active" id="origin">
+          <p>On 2 October 1951, around a quarter past six in the evening, a fireball crossed the sky above Denmark and was seen as far away as Norway, Sweden and northern Germany. It broke apart just before it hit the ground. A railway engineer, P. W. Holm, was out for an evening walk and found the first pieces still lukewarm. Two weeks later, a labourer, Holger Elgaard, found a second stone of 420 g in a timber yard.</p>
+          <p class="source">Source: <a href="https://norbyhus.dk/meteorites/aarhus.html" target="_blank" rel="noopener">Aarhus-Meteoritten - 2. oktober 1951 - Toke Nørby</a></p>
+        </div>
+        <div class="panel" id="science">
+          <p>It is an H6 ordinary chondrite, a stony meteorite rich in iron. Inside are broken fragments cemented together early in the life of its parent body, which formed about 4.56 billion years ago, soon after the Solar System. Powerful shock waves later altered some of its minerals.</p>
+          <p class="source">Source: <a href="https://2dgf.dk/xpdf/bull74-209-217.pdf" target="_blank" rel="noopener">The H6 Aarhus meteorite breccia: A new look at an old rock - Geological Society of Denmark (PDF)</a></p>
+        </div>
+        <div class="panel" id="present">
+          <p>Today the meteorite is no longer a falling star but an object in a museum drawer. The largest piece of the first stone is kept at the Natural History Museum of Aarhus. Most of the second stone and fragments of the first are in the national collection. In the forest, a memorial stone shows the outline of the 300 g piece.</p>
+          <p class="source">Source: <a href="https://geo.au.dk/en/about-geoscience/current/news/news-item/artikel/new-insights-into-an-old-rock-the-aarhus-meteorite" target="_blank" rel="noopener">New insights into an old rock: the Aarhus Meteorite - Aarhus University</a></p>
+        </div>
+      </div>
+    </div>
+
+    <button class="clue-button" type="button">
+      <img src="../media/icons/location-clue.svg" alt="Location clue">
+    </button>
+
+    <div class="picture-placeholder">Picture Placeholder</div>
+  </main>
+
+  <footer>
+    <a class="page-link" href="dino-story.html">&lt;&lt; Previous</a>
+    <a class="page-link" href="rock-story.html">Next &gt;&gt;</a>
+  </footer>
+
+  <dialog class="clue" aria-label="Location clue">
+    <button class="clue-close" type="button" aria-label="Close">&times;</button>
+    <p>In Riis Skov, along the sidewalk with the sea.</p>
+  </dialog>
+</body>
+</html>

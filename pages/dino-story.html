@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Traces: find three small, hidden traces of history in Aarhus and discover the big stories behind them.">
+  <title>Traces - Bispetorvet Dinosaur Footprint</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=EB+Garamond&family=Fraunces&family=Inter&display=swap">
+  <link rel="stylesheet" href="../styles/base.css">
+  <link rel="stylesheet" href="../styles/transition.css">
+  <link rel="stylesheet" href="../styles/about.css">
+  <link rel="stylesheet" href="../styles/story.css">
+  <script src="../scripts/about.js" defer></script>
+  <script src="../scripts/story.js" defer></script>
+</head>
+<body>
+  <header class="top-bar">
+    <a class="logo" href="../index.html"><img src="../media/icons/logo.svg" alt="Traces, back to first page"></a>
+  </header>
+
+  <div class="carousel">
+    <div class="carousel-track">
+      <img src="../media/carousel/dino/4.jpg" alt="The dinosaur footprint slab beside its carved sign">
+      <img src="../media/carousel/dino/3.jpg" alt="Bispetorvet square with the theatre behind it">
+      <img src="../media/carousel/dino/2.jpg" alt="The old wall with the footprint slab set into it">
+      <img src="../media/carousel/dino/1.jpg" alt="Close-up of the slab and the carved dinosaur">
+    </div>
+  </div>
+
+  <main class="story">
+    <div class="story-text">
+      <h1>Bispetorvet Dinosaur Footprint</h1>
+
+      <div class="tabs">
+        <button class="tab active" type="button" data-panel="origin">The Origin</button>
+        <button class="tab" type="button" data-panel="science">The Science</button>
+        <button class="tab" type="button" data-panel="present">Present Time</button>
+      </div>
+
+      <div class="panels">
+        <div class="panel active" id="origin">
+          <p>The footprint was not made here. It is part of a slab of German sandstone, quarried to renew the old wall of this square. At the quarry, a pallet of slabs had been set aside because of the fossils in them. One slab held the large, well-preserved print of a dinosaur's foot. It reached the city in the autumn of 2006 and was set into the wall</p>
+          <p class="source">Source: <a href="https://tidsskrift.dk/gn/article/view/3415" target="_blank" rel="noopener">A dinosaur at Aarhus Cathedral - footprints from a bygone era</a></p>
+        </div>
+        <div class="panel" id="science">
+          <p>The sandstone is about 120 million years old, from the Early Cretaceous. It formed on a coastal floodplain, in sandbars at river mouths. A dinosaur stepped into the soft sediment. Sand later covered the print and hardened, preserving it.The print is 42 cm long and longer than it is wide, with slender toes and sharp claw marks. That points to a meat-eating theropod, not a plant-eater. It is from a left foot, and the pads line up like a bird's. From the foot length, the animal stood about 170 cm at the hip and was around 6 m long. It was probably a relative of Allosaurus, though that is not certain.</p>
+          <p class="source">Source: <a href="https://tidsskrift.dk/gn/article/view/3415" target="_blank" rel="noopener">A dinosaur at Aarhus Cathedral - footprints from a bygone era</a></p>
+        </div>
+
+        <div class="panel" id="present">
+          <p>The footprint is still in the open, in a busy square, where people pass it every day. For a time people leaned their bicycles against it, and the stone began to wear. In April 2019 the print and its plaque were moved to the opposite side of the square, nearer the theatre.</p>
+          <p class="source">Source: <a href="https://www.atlasobscura.com/places/bispetorv-dinosaur-footprint" target="_blank" rel="noopener">Bispetorv Dinosaur Footprint - Atlas Obscura</a></p>
+        </div>
+      </div>
+    </div>
+
+    <button class="clue-button" type="button">
+      <img src="../media/icons/location-clue.svg" alt="Location clue">
+    </button>
+
+    <div class="picture-placeholder">Picture Placeholder</div>
+  </main>
+
+  <footer>
+    <a class="page-link" href="rock-story.html">&lt;&lt; Previous</a>
+    <a class="page-link" href="meteorite-story.html">Next &gt;&gt;</a>
+  </footer>
+
+  <div class="footprints" aria-hidden="true">
+    <img class="left-foot" src="../media/icons/dino-print.png" alt="">
+    <img class="right-foot" src="../media/icons/dino-print.png" alt="">
+    <img class="left-foot" src="../media/icons/dino-print.png" alt="">
+    <img class="right-foot" src="../media/icons/dino-print.png" alt="">
+    <img class="left-foot" src="../media/icons/dino-print.png" alt="">
+    <img class="right-foot" src="../media/icons/dino-print.png" alt="">
+    <img class="left-foot" src="../media/icons/dino-print.png" alt="">
+  </div>
+
+  <dialog class="clue" aria-label="Location clue">
+    <button class="clue-close" type="button" aria-label="Close">&times;</button>
+    <p>In Bispetorv, set into the western wall of the square, close to the theater. </p>
+  </dialog>
+</body>
+</html>

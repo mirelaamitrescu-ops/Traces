@@ -1,40 +1,32 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>Traces - Rock</title>
-	<link rel="preconnect" href="https://fonts.googleapis.com">
-	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400&display=swap">
-	<link rel="stylesheet" href="../styles/transition.css">
-	<link rel="stylesheet" href="../styles/search.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Traces: find three small, hidden traces of history in Aarhus and discover the big stories behind them.">
+  <title>Traces - Rock</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=EB+Garamond&family=Fraunces&family=Inter&display=swap">
+  <link rel="stylesheet" href="../styles/base.css">
+  <link rel="stylesheet" href="../styles/transition.css">
+  <link rel="stylesheet" href="../styles/search.css">
+  <script src="../scripts/search.js" defer></script>
 </head>
-<body data-background="../media/stone_background.mp3" data-next="rock_found.html">
-  <!-- on upright screens the photo is wider than the view: swipe to look around -->
+<body data-trace="rock" data-background="../media/audio/rock-background.mp3" data-next="rock-story.html">
   <div class="view">
     <div class="scene">
-      <picture>
-        <source media="(hover: none), (max-width: 950px)" srcset="../media/small/stone_hidden.jpg">
-        <img src="../media/stone_hidden.png" alt="">
-      </picture>
-      <picture>
-        <source media="(hover: none), (max-width: 950px)" srcset="../media/small/stone_visible.jpg">
-        <img class="visible_image" src="../media/stone_visible.jpg" alt="">
-      </picture>
-      <!-- the place to click, in % of the image -->
-      <div class="target" style="left: 31%; top: 47%; width: 12%; height: 34%"></div>
+      <img src="../media/search/rock-hidden.jpg" alt="">
+      <img class="visible-image" src="../media/search/rock-visible.jpg" alt="">
+      <div class="target"></div>
     </div>
   </div>
 
-  <!-- shown when there is something to swipe, until the first touch -->
-  <p class="hint" hidden></p>
+  <div class="label">
+    <h1 class="label-title">Find the hidden trace</h1>
+    <p class="hint" hidden>Swipe to look around</p>
+  </div>
 
-  <!-- touch screens have no cursor, so the magnifying glass appears where you tap -->
-  <img class="lens" src="../media/search_cursor@2x.png" alt="">
-
-  <a class="logo" href="../index.html" target="_top"><img src="../media/logo.svg" alt="Traces, back to first page"></a>
-
-  <script src="../scripts/search.js"></script>
+  <a class="logo" href="../index.html" target="_top"><img src="../media/icons/logo.svg" alt="Traces, back to first page"></a>
 </body>
 </html>
