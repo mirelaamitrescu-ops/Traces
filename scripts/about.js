@@ -1,7 +1,9 @@
+// About button
 (document.querySelector('.top-bar') || document.body).insertAdjacentHTML('beforeend', `
 <button class="about-button" type="button" aria-haspopup="dialog">About</button>
 `);
 
+// About pop-up
 document.body.insertAdjacentHTML('beforeend', `
 <dialog class="about" aria-labelledby="about-title">
   <header class="about-header">
@@ -35,6 +37,7 @@ document.body.insertAdjacentHTML('beforeend', `
 </dialog>
 `);
 
+// Open and close
 const about = document.querySelector('.about');
 
 document.querySelector('.about-button').addEventListener('click', () => about.showModal());

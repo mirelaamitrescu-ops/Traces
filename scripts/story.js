@@ -1,3 +1,4 @@
+// Photo carousel
 const track = document.querySelector('.carousel-track');
 [...track.children].forEach((image) => {
   const copy = image.cloneNode();
@@ -5,29 +6,11 @@ const track = document.querySelector('.carousel-track');
   track.append(copy);
 });
 
-let progress = 0;
-let lastTime;
-
-function moveCarousel(time) {
-  if (lastTime !== undefined) {
-    progress = (progress + (time - lastTime) / 40000) % 1;
-  }
-  lastTime = time;
-  const setWidth = track.scrollWidth / 2;
-  track.style.transform = `translateX(${-progress * setWidth}px)`;
-  requestAnimationFrame(moveCarousel);
-}
-
-requestAnimationFrame(moveCarousel);
-
 window.addEventListener('pageshow', (event) => {
-  if (event.persisted) progress = 0;
+  if (event.persisted) track.getAnimations().forEach((animation) => { animation.currentTime = 0; });
 });
 
-document.addEventListener('visibilitychange', () => {
-  lastTime = undefined;
-});
-
+// Tabs
 const tabs = document.querySelectorAll('.tab');
 
 tabs.forEach((tab) => {
@@ -40,6 +23,7 @@ tabs.forEach((tab) => {
   });
 });
 
+// Location clue pop-up
 const clue = document.querySelector('.clue');
 
 document.querySelector('.clue-button').addEventListener('click', () => clue.showModal());
@@ -52,6 +36,7 @@ clue.addEventListener('click', (event) => {
   if (!inside) clue.close();
 });
 
+// Dino footprints
 const prints = document.querySelectorAll('.footprints img');
 const STEP = 600;
 const START = 800;

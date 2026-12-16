@@ -1,3 +1,4 @@
+// Page elements
 const pages = [...document.querySelectorAll('.page')];
 const introPage = document.querySelector('.page-intro');
 const cardsPage = document.querySelector('.page-cards');
@@ -6,6 +7,7 @@ const searchFrame = searchPage.querySelector('iframe');
 const audio = new Audio();
 let currentPage = introPage;
 
+// Page sliding
 function showPage(nextPage) {
   if (nextPage === currentPage) return;
 
@@ -27,6 +29,7 @@ if (location.hash === '#cards') {
   showPage(cardsPage);
 }
 
+// Audio on / off
 const soundToggle = document.querySelector('.sound-toggle');
 
 function setMuted(muted) {
@@ -40,6 +43,7 @@ soundToggle.addEventListener('click', () => setMuted(!audio.muted));
 
 setMuted(localStorage.getItem('muted') === 'true');
 
+// Trace cards
 const MAX_SECONDS = 5;
 let currentTrace;
 
@@ -81,12 +85,14 @@ function unlock() {
   document.body.inert = false;
 }
 
+// Messages from game
 window.addEventListener('message', (event) => {
   if (event.source !== searchFrame.contentWindow) return;
   if (event.data === 'found') audio.pause();
   if (event.data === 'finished') location.href = `pages/${currentTrace}-story.html`;
 });
 
+// Back button reload
 window.addEventListener('pageshow', (event) => {
   if (event.persisted) location.reload();
 });

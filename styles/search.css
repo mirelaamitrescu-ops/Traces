@@ -1,3 +1,4 @@
+/* Cursor */
 html {
   cursor: image-set(url('../media/icons/magnifying-glass.png') 2x) 25 23, crosshair;
 }
@@ -6,6 +7,7 @@ html.found {
   cursor: default;
 }
 
+/* Search photo */
 body {
   height: 100dvh;
   overflow: hidden;
@@ -59,6 +61,7 @@ body {
   opacity: 1;
 }
 
+/* Hidden trace areas */
 .target {
   position: absolute;
 }
@@ -84,6 +87,7 @@ body {
   height: 34%;
 }
 
+/* Label */
 .label {
   position: fixed;
   top: 58px;
@@ -117,6 +121,7 @@ body {
   opacity: 0;
 }
 
+/* Phones */
 @media (max-width: 600px), (max-height: 500px) {
   .label {
     top: 16px;
@@ -132,6 +137,7 @@ body {
   }
 }
 
+/* Logo */
 .logo {
   position: fixed;
   bottom: 24px;
@@ -144,6 +150,7 @@ body {
   display: block;
 }
 
+/* Bigger screens */
 .logo,
 .label {
   zoom: var(--scale);

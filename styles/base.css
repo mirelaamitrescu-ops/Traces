@@ -1,3 +1,4 @@
+/* Colours, fonts, sizes */
 :root {
   --color-bg: #34423C;
   --color-surface: #46544A;
@@ -18,6 +19,7 @@
   --scale: 1;
 }
 
+/* Bigger screens */
 @media (min-width: 1680px) and (min-height: 880px) {
   :root { --scale: 1.15; }
 }
@@ -34,6 +36,7 @@
   :root { --scale: 1.6; }
 }
 
+/* Reset */
 *,
 *::before,
 *::after {

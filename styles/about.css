@@ -1,3 +1,4 @@
+/* About button */
 .about-button {
   position: absolute;
   z-index: 1;
@@ -23,6 +24,7 @@
   }
 }
 
+/* About pop-up */
 .about {
   width: min(1140px, 100% - 32px);
   max-height: calc(100% - 32px);
@@ -121,6 +123,7 @@
   zoom: var(--scale);
 }
 
+/* Phones */
 @media (max-width: 600px) and (orientation: portrait) {
   .about-button {
     top: 23px;

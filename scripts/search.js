@@ -1,3 +1,4 @@
+// Sounds
 const scene = document.querySelector('.scene');
 const background = new Audio(document.body.dataset.background);
 const fail = new Audio('../media/audio/fail.mp3');
@@ -18,6 +19,7 @@ if (!insideIndex) {
   });
 }
 
+// Swiping the photo
 const view = document.querySelector('.view');
 const hint = document.querySelector('.hint');
 
@@ -45,6 +47,7 @@ window.addEventListener('message', (event) => {
   if (event.source === window.parent && event.data === 'opened') refreshSwipe();
 });
 
+// Clicks on photo
 scene.addEventListener('click', (event) => {
   if (event.target.closest('.target')) {
     showTrace();
@@ -65,6 +68,7 @@ function unlock() {
 
 fail.addEventListener('ended', unlock);
 
+// Trace found
 function showTrace() {
   scene.inert = true;
   const target = document.querySelector('.target');
@@ -88,6 +92,7 @@ function openNextPage() {
 
 success.addEventListener('ended', openNextPage);
 
+// Back button reload
 window.addEventListener('pageshow', (event) => {
   if (event.persisted) location.reload();
 });
